@@ -11,13 +11,13 @@ FROM maven:3.9-eclipse-temurin-21 AS build
 WORKDIR /app
 
 # Copy pom.xml first to leverage Docker layer caching for dependencies
-COPY pom.xml .
+COPY backend/pom.xml .
 
 # Download dependencies offline to cache dependencies layer
 RUN mvn dependency:go-offline -B || true
 
 # Copy backend source tree
-COPY src ./src
+COPY backend/src ./src
 
 # Build production executable fat JAR, skipping tests
 RUN mvn clean package -DskipTests -B
