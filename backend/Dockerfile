@@ -32,6 +32,8 @@ WORKDIR /app
 # Create a dedicated non-root user and group for runtime security
 RUN groupadd -r socialorbit && useradd -r -g socialorbit -d /app -s /sbin/nologin socialorbit
 
+RUN mkdir -p /app/.socialorbit/uploads && chown -R socialorbit:socialorbit /app
+
 # Copy packaged jar from the build stage
 COPY --from=build --chown=socialorbit:socialorbit /app/target/*.jar app.jar
 
