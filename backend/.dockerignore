@@ -1,0 +1,41 @@
+# ==============================================================================
+# Docker Ignore for SocialOrbit Spring Boot Backend
+# ==============================================================================
+
+# Credentials and environment secrets (NEVER expose to image or build context)
+.env
+.env.*
+.env*.local
+!.env.example
+
+# Local build artifacts
+target/
+*.class
+*.jar
+*.war
+
+# Version control metadata
+.git/
+.gitignore
+.gitattributes
+
+# IDE and developer tool directories
+.idea/
+.vscode/
+*.iml
+*.iws
+*.ipr
+.project
+.classpath
+.settings/
+.sts4-cache/
+.apt_generated/
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+
+# Logs and scratch files
+*.log
+*.tmp
+HELP.md
